@@ -9,6 +9,8 @@ if (window.attachEvent) {
 }
 
 function injectChat() {
+    // il listener 'load' resta vivo tra una reiniezione e l'altra: evita widget duplicati
+    if (document.getElementById('intergramRoot')) return;
     if (!window.intergramId) {
         console.error('Please set window.intergramId (see example at github.com/idoco/intergram)');
     } else {

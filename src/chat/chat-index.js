@@ -12,6 +12,8 @@ if (confString) {
     }
 }
 
+document.documentElement.dataset.theme = conf.siteTheme === 'dark' ? 'dark' : 'light';
+
 render(
     <Chat
         chatId={getUrlParameter('id')}

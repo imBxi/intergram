@@ -1,158 +1,256 @@
-
-/* An adaptation of this https://codepen.io/Varo/pen/gbZzgr */
+/* Tema chat Intergram â€” sostituisce css/chat.css di Intergram.
+   Richiede il patch di una riga in src/chat/chat-index.js per il tema scuro (vedi INTERGRAM.md). */
 
 html, body {
-    background: #e5e5e5;
-    font-family: 'Lato', sans-serif;
-    margin: 0 auto;
+    background: #f1f5f2;
+    color: #1e293b;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* M E S S A G E S */
-
+/* M E S S A G G I */
 .chat {
     list-style: none;
-    background: none;
-    padding: 0 0 50px 0;
-    margin: 0 0 10px;
+    padding: 34px 12px 68px;
+    margin: 0;
 }
 
 .chat li {
-    padding: 8px;
-    padding: 0.5rem;
-    font-size: 14.4px;
-    font-size: 0.9rem;
-    overflow: hidden;
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: -ms-flexbox;
     display: flex;
+    padding: 3px 0;
+    font-size: 13.5px;
+    overflow: hidden;
+    justify-content: flex-start;
 }
 
-.visitor {
-    -webkit-box-pack: end;
-    -webkit-justify-content: flex-end;
-        -ms-flex-pack: end;
-            justify-content: flex-end;
-    -webkit-box-align: end;
-    -webkit-align-items: flex-end;
-        -ms-flex-align: end;
-                -ms-grid-row-align: flex-end;
-            align-items: flex-end;
-}
-
-.visitor .msg {
-    -webkit-box-ordinal-group: 2;
-    -webkit-order: 1;
-        -ms-flex-order: 1;
-            order: 1;
-    border-bottom-right-radius: 0;
-    box-shadow: 1px 2px 0 #D4D4D4;
-}
-
-.admin .msg {
-    -webkit-box-ordinal-group: 2;
-    -webkit-order: 1;
-        -ms-flex-order: 1;
-            order: 1;
-    border-top-left-radius: 0;
-    box-shadow: -1px 2px 0 #D4D4D4;
-}
+.chat li.visitor { justify-content: flex-end; }
 
 .msg {
     word-wrap: break-word;
-    background: white;
-    min-width: 50px;
-    max-width: 80%;
-    padding: 10px;
-    border-radius: 2px;
-    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.07);
+    min-width: 48px;
+    max-width: 82%;
+    padding: 9px 12px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 1px 2px rgba(15, 60, 35, 0.06);
 }
 
-.msg p {
-    margin: 0 0 3.2px 0;
-    margin: 0 0 0.2rem 0;
+.admin .msg { border-top-left-radius: 4px; }
+
+.visitor .msg {
+    background: #0a9b4a;
+    border-color: #0a9b4a;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 4px 12px rgba(10, 155, 74, 0.25);
 }
 
+.msg p { margin: 0; }
 .msg .time {
-    font-size: 11.2px;
-    font-size: 0.7rem;
-    color: #ccc;
-    margin-top: 3px;
-    float: right;
+    font-size: 10px;
+    color: #93a39a;
+    margin-top: 4px;
+    text-align: right;
     cursor: default;
-    -webkit-touch-callout: none;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
+    user-select: none;
 }
+.visitor .msg .time { color: rgba(255, 255, 255, 0.75); }
 
-::-webkit-scrollbar {
-    min-width: 12px;
-    width: 12px;
-    max-width: 12px;
-    min-height: 12px;
-    height: 12px;
-    max-height: 12px;
-    background: #e5e5e5;
-    box-shadow: inset 0 -14px 0 #e5e5e5, inset 0 -46px 0 #fafafa;
-}
-
+/* S C R O L L B A R */
+::-webkit-scrollbar { width: 8px; background: transparent; }
 ::-webkit-scrollbar-thumb {
-    background: #bbb;
+    background: rgba(10, 155, 74, 0.25);
     border-radius: 100px;
-    border: solid 3px #e5e5e5;
-    box-shadow: inset 0 0 3px #999;
+    border: 2px solid transparent;
+    background-clip: padding-box;
 }
-
-::-webkit-scrollbar-thumb:hover {
-    background: #b0b0b0;
-    box-shadow: inset 0 0 3px #888;
-}
-
-::-webkit-scrollbar-thumb:active {
-    background: #aaa;
-    box-shadow: inset 0 0 3px #7f7f7f;
-}
-
-::-webkit-scrollbar-button {
-    display: block;
-    height: 24px;
-}
+::-webkit-scrollbar-thumb:hover { background: rgba(10, 155, 74, 0.45); background-clip: padding-box; }
 
 /* I N P U T */
-
 input.textarea {
     position: fixed;
-    bottom: 14px;
-    left: 0;
-    right: 0;
-    width: 95%;
-    height: 30px;
+    bottom: 15px;
+    left: 60px;
+    right: 10px;
+    width: auto;
+    height: 42px;
     z-index: 99;
-    background: #fafafa;
-    border: none;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.92);
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 14px;
     outline: none;
-    padding-left: 15px;
-    padding-right: 15px;
-    color: #666;
-    font-weight: 400;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
-
+input.textarea::placeholder { color: #9aa8a0; }
+input.textarea:focus {
+    border-color: #0a9b4a;
+    box-shadow: 0 0 0 3px rgba(10, 155, 74, 0.15);
+}
 
 a.banner {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    width: 100%;
     height: 12px;
     z-index: 99;
-    border-top: 2px solid #e5e5e5;
-    background: #e5e5e5;
-    outline: none;
-    color: #777;
-    font-size: 10px;
+    background: transparent;
+    color: #b3c0b8;
+    font-size: 9px;
+    line-height: 12px;
     text-align: right;
-    font-weight: 200;
-    text-decoration: none
+    text-decoration: none;
+}
+a.banner:hover { color: #0a9b4a; }
+
+/* T E M A   S C U R O */
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+    background: #101614;
+}
+
+html[data-theme="dark"] body {
+    color: #f1f5f1;
+}
+html[data-theme="dark"] .msg {
+    background: #1c2620;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+html[data-theme="dark"] .visitor .msg {
+    background: #0a9b4a;
+    border-color: #0a9b4a;
+}
+html[data-theme="dark"] .msg .time { color: #8fa397; }
+html[data-theme="dark"] .visitor .msg .time { color: rgba(255, 255, 255, 0.75); }
+html[data-theme="dark"] input.textarea {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #f1f5f1;
+}
+html[data-theme="dark"] input.textarea::placeholder { color: #86988c; }
+html[data-theme="dark"] a.banner { color: #5f7367; }
+
+/* N O M E   V I S I T A T O R E */
+.me {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 11px;
+    color: #6b7f73;
+    background: rgba(255, 255, 255, 0.8);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(8px);
+    z-index: 99;
+}
+
+.me-change {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: #0a9b4a;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.me-change:focus-visible {
+    outline: 2px solid #0a9b4a;
+    outline-offset: 2px;
+}
+
+html[data-theme="dark"] .me {
+    background: rgba(16, 22, 20, 0.85);
+    border-bottom-color: rgba(255, 255, 255, 0.06);
+    color: #8fa397;
+}
+
+html[data-theme="dark"] .me-change { color: #4ade80; }
+
+/* A L L E G A T I */
+.attach {
+    position: fixed;
+    bottom: 15px;
+    left: 10px;
+    width: 42px;
+    height: 42px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #6b7f73;
+    cursor: pointer;
+}
+
+.attach input { display: none; }
+
+.attach:hover { color: #0a9b4a; border-color: #0a9b4a; }
+.attach:focus-within { border-color: #0a9b4a; box-shadow: 0 0 0 3px rgba(10, 155, 74, 0.15); }
+
+html[data-theme="dark"] .attach {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #8fa397;
+}
+
+html[data-theme="dark"] .attach:hover { color: #4ade80; border-color: #4ade80; }
+
+/* L I N K */
+.msg a {
+    color: #0a9b4a;
+    text-decoration: underline;
+    word-break: break-all;
+}
+
+.visitor .msg a { color: #eafff2; }
+
+html[data-theme="dark"] .msg a { color: #4ade80; }
+html[data-theme="dark"] .visitor .msg a { color: #eafff2; }
+
+/* A N T E P R I M A   I M M A G I N E */
+.msg img {
+    display: block;
+    cursor: zoom-in;
+    max-width: 100%;
+    max-height: 220px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+}
+
+/* A N T E P R I M A   A   S C H E R M O   I N T E R O */
+.zoom {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.78);
+    cursor: zoom-out;
+}
+
+.zoom img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 }
