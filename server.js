@@ -16,7 +16,9 @@ app.use(express.static('dist', {index: 'demo.html', maxage: '4h'}));
 
 // handle admin Telegram messages
 app.post('/hook', function(req, res){
-    if (req.get('x-telegram-bot-api-secret-token') !== process.env.TELEGRAM_HOOK_SECRET) return res.sendStatus(403);
+    // Fail closed: senza secret configurato il webhook resta chiuso.
+    const hookSecret = process.env.TELEGRAM_HOOK_SECRET;
+    if (!hookSecret || req.get('x-telegram-bot-api-secret-token') !== hookSecret) return res.sendStatus(403);
     try {
         const message = req.body.message || req.body.channel_post;
         const chatId = message.chat.id;

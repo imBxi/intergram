@@ -34,6 +34,27 @@ npm run build
 PORT=3000 TELEGRAM_TOKEN=... TELEGRAM_HOOK_SECRET=... AUTH_SECRET=... node server.js
 ```
 
-Webhook: `https://<chat-host>/hook` with `secret_token` set to `TELEGRAM_HOOK_SECRET`.
-
 `node_modules/`, `dist/` and `data/message-owners.json` are runtime/build state and are not committed.
+
+## Run your own instance
+
+Nothing in this repository points to a specific server, domain, bot, chat id or secret: every deployment is standalone and can only talk to the instance you configure. There is no default host to fall back on.
+
+1. **Your own host with HTTPS.** The session cookie is `Secure`, so plain HTTP only works for testing and the browser will drop the cookie.
+2. **Your own bot** from [@BotFather](https://t.me/botfather). Send it `/start` and note your chat id; that id goes in your site's widget config (`window.intergramId`), not in this repository.
+3. **Your own secrets**, fresh per deployment:
+   - `AUTH_SECRET`: shared with the site that issues the `bg_session` cookie. With a different secret every request gets 401.
+   - `TELEGRAM_HOOK_SECRET`: any long random string.
+   - Never commit them. `.env` is gitignored; if a bot token leaks, revoke it with `/revoke`.
+4. **Register the webhook on your own host**, not on anyone else's:
+
+   ```bash
+   curl "https://api.telegram.org/bot<YOUR_TOKEN>/setWebhook?url=https://<YOUR_HOST>/hook&secret_token=<YOUR_HOOK_SECRET>"
+   ```
+
+   Telegram then sends updates to your host only, with that header. `/hook` rejects the request when the secret is missing from the environment (fail closed) or the header does not match.
+5. **Serve the chat from your own domain** and point the widget at it (`window.intergramServer = 'https://<YOUR_CHAT_HOST>'`).
+
+Rotation: changing `AUTH_SECRET` logs everyone out (the companion site must use the same value); changing `TELEGRAM_HOOK_SECRET` requires calling `setWebhook` again with the new value.
+
+The gate expects the cookie format produced by the companion site: `bg_session`, HMAC-SHA256 of the expiry, `Domain` covering both hosts. If your site uses a different session scheme, adapt `gate.js` — the rest of the chat does not care.
