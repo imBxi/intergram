@@ -1,5 +1,7 @@
 # Intergram - [Demo](https://www.intergram.xyz/)
 
+> **Fork notice.** This fork adds a login gate, visitor names, photo/PDF attachments, clickable links, theming and a fix for duplicate widgets. See [CHANGES.md](CHANGES.md) for the full list and for self-hosting on your own server with your own Telegram bot. No server, domain, bot or secret is included here.
+
 A **Free** live chat widget that you can easily add to your website. It will let you chat with your website visitors using your Telegram messenger. 
 
 #### :tada: Main Contributors :tada:
