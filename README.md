@@ -2,7 +2,7 @@
 
 Fork of [idoco/intergram](https://github.com/idoco/intergram) (MPL-2.0) adapted for a self-hosted support chat behind a login.
 
-`LICENSE`, the upstream code and the upstream attribution stay untouched apart from the changes listed below. Nothing here points to a particular server, domain, bot or chat: every instance is standalone.
+`LICENSE`, the upstream code and the upstream attribution stay untouched apart from the changes listed below.
 
 ## Changes vs upstream
 
